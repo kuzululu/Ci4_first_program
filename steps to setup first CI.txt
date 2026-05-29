@@ -1,0 +1,72 @@
+"important"
+for enable ci4 in php.ini remove the ; in ;extension=initl`
+------------------------
+1. manual download the CI4 on the website
+2. change the env to .env
+3. inside the .env find CI_ENVIRONMENT = production then change it to CI_ENVIRONMENT = development
+4. inside the app/config/database.php setup your connection
+5. open gitbash on the root directory of CI set the Model model is the one responding and received from views and controllers it serves as mediator
+6. type "php spark make:model modelName --suffix" to create a file
+7. inside the created model change the table name that is in the database also on allowedFields add corresponding fields in data 
+8. next is create a controller file type "php spark make:controller controllerName --suffix" to create a file inside the controller all the codes like oop or function you want to put in
+9. inside views folder it can create a foldername for your crud in controller setup some neccessary
+10. inside the app views folder create a layout folder inside the layout folder will be the php file which serves as the main layout file
+11. for url like navigator make sure to set the autoload.php at app/Config/Autoload.php then make sure this code is same "$autoload['helper'] = array('url')"
+
+
+for login setup
+1. Ensure you load the session library in Config/Autoload.php under $psr4 array:
+"$psr4 = [
+    'Config'      => APPPATH . 'Config',
+    APP_NAMESPACE => APPPATH,
+    'App'         => APPPATH,
+    'Config'      => APPPATH . 'Config',
+    'Model'       => APPPATH . 'Models',
+    'Library'     => APPPATH . 'Libraries'
+];
+"
+2. Additionally, configure session settings in Config/Session.php:
+"public $sessionDriver            = 'CodeIgniter\Session\Handlers\DatabaseHandler';
+public $sessionSavePath          = 'ci_sessions';
+public $sessionMatchIP           = false;
+public $sessionTimeToUpdate      = 300;
+public $sessionRegenerateDestroy = false;
+"
+3. Create ci_sessions Table in the database run the following code
+"
+CREATE TABLE `ci_sessions` (
+    `id` varchar(128) NOT NULL,
+    `ip_address` varchar(45) NOT NULL,
+    `timestamp` int(10) unsigned DEFAULT 0 NOT NULL,
+    `data` blob NOT NULL,
+    PRIMARY KEY (id),
+    KEY `ci_sessions_timestamp` (`timestamp`)
+);
+"
+5. change public string savepath = WRITEPATH . 'session';
+4. Ensure the routes are set correctly in Config/Routes.php:
+"
+$routes->get('/user/login', 'UserController::login');
+$routes->post('/user/login', 'UserController::login');
+"
+
+fixed CodeIgniter\HTTP\Exceptions\BadRequestException #400
+The URI you submitted has disallowed characters: "<" 
+
+1. find the router.php in systempath/route/router.php
+
+insert this code
+      */
+    private function checkDisallowedChars(string $uri): void
+    {
+        foreach (explode('/', $uri) as $segment) {
+            if ($segment !== '' && $this->permittedURIChars !== ''
+                && preg_match('/\A[' . $this->permittedURIChars . ']+\z/iu', $segment) !== 1
+            ) {
+                throw new BadRequestException(
+                  'The URI you submitted has disallowed characters: "' . $segment . '"'
+                );
+            }
+        }
+    }
+}

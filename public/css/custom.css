@@ -1,0 +1,65 @@
+body{
+box-sizing: border-box;
+max-width: 100%;
+overflow-x: hidden; 
+scroll-behavior: smooth;
+padding: 0;
+margin: 0;
+
+}
+
+textarea{
+	resize: none;
+}
+
+/*#table-view tbody img{
+	width: 100%;
+	height: 100%;
+}*/
+
+#swal-success{
+	border: 1px solid green;
+	background: white;
+	padding: .5rem;
+	color: black;
+	font-weight: bolder;
+	transition: background .5s ease-in-out;
+	text-decoration: none;
+}
+
+#swal-success:hover{
+	font-weight: bolder;
+	border: none;
+	background: green;
+	color: white;
+}
+
+.ui-datepicker{
+	z-index: 9999 !important;
+}
+
+@media print{
+	@page{
+		margin: 0;
+	}
+
+	@page{
+		size: A4 portrait;
+		margin-right: 1rem;
+		margin-left: 1rem;
+		margin-top: 10mm;
+		margin-bottom: 5mm;
+		/*margin: 0;*/
+		border: initial;
+		border-radius: initial;
+		width: initial;
+		min-height: initial;
+		box-shadow: initial;
+		background: initial;
+		page-break-after: always;
+	}
+
+	.lastChild{
+		display: none;
+	}
+}

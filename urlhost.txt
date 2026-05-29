@@ -1,0 +1,3 @@
+http://localhost:8080
+
+to run the server need to run it in cmd xampp is not needed
